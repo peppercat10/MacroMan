@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the tag matches the manifest
+        run: |
+          version=$(sed -n 's/^## Version: *//p' MacroMan/MacroMan.toc | tr -d '\r')
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the manifest version $version"
+            exit 1
+          fi
+
+      - name: Zip the addon folder
+        run: zip -r MacroMan.zip MacroMan
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" MacroMan.zip --title "MacroMan $GITHUB_REF_NAME" --generate-notes --verify-tag
