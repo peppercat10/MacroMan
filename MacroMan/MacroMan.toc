@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: MacroMan
+## Notes: Character macros for abilities that require a form or stance.
+## Version: 0.1.0
+## SavedVariablesPerCharacter: MacroManOwnedMacros
+
+Spells.lua
+MacroMan.lua
